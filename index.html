@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Rizz Live – مركز السياسات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body { direction: rtl; font-family: 'Cairo', 'Nunito', sans-serif; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+    @keyframes twinkle { 0%,100%{opacity:0.1;transform:scale(0.7)} 50%{opacity:1;transform:scale(1.2)} }
+    #stars-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 2;
+    }
+
+    @keyframes logoGlow {
+      0%,100%{box-shadow:0 4px 20px rgba(160,80,255,0.25),0 1px 4px rgba(0,0,0,0.08)}
+      50%{box-shadow:0 8px 36px rgba(160,80,255,0.45),0 1px 4px rgba(0,0,0,0.08)}
+    }
+    @keyframes badgePulse {
+      0%,100%{box-shadow:0 0 0 0 rgba(160,80,255,0.4)}
+      60%{box-shadow:0 0 0 8px rgba(160,80,255,0)}
+    }
+    @keyframes accOpen { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+
+    body {
+      background: #0d0a1a;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Desert Night Sky Background */
+    #desert-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; overflow: hidden;
+    }
+
+    @keyframes moonGlow {
+      0%,100% { filter: drop-shadow(0 0 18px rgba(255,220,100,0.5)); }
+      50%      { filter: drop-shadow(0 0 36px rgba(255,220,100,0.85)); }
+    }
+    @keyframes sandDrift {
+      0%,100% { transform: translateX(0); }
+      50%      { transform: translateX(6px); }
+    }
+    @keyframes palmSway {
+      0%,100% { transform-origin: bottom center; transform: rotate(-3deg); }
+      50%      { transform-origin: bottom center; transform: rotate(3deg); }
+    }
+    @keyframes starPulse {
+      0%,100% { opacity: 0.3; } 50% { opacity: 1; }
+    }
+
+    .blob { position: fixed; border-radius: 50%; pointer-events: none; z-index: 2; filter: blur(80px); opacity: 0.15; }
+    .blob-1 { width: 280px; height: 280px; background: #c084fc; top: -60px; right: -60px; }
+    .blob-2 { width: 240px; height: 240px; background: #818cf8; bottom: -50px; left: -50px; }
+    .blob-3 { width: 160px; height: 160px; background: #f9a8d4; top: 40%; left: 60%; }
+
+    .page { display: none; position: relative; z-index: 10; padding: 24px 16px 56px; max-width: 480px; margin: 0 auto; min-height: 100vh; }
+    .page.active { display: block; animation: fadeUp 0.4s ease both; }
+
+
+
+    /* ── HEADER CARD ── */
+    .header-card {
+      background: rgba(20,14,40,0.85); border-radius: 20px; border: 1px solid rgba(160,80,255,0.25);
+      padding: 14px 18px; display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+      box-shadow: 0 2px 16px rgba(120,60,220,0.2), 0 1px 3px rgba(0,0,0,0.3);
+      backdrop-filter: blur(12px);
+    }
+    .header-logo {
+      width: 52px; height: 52px; border-radius: 14px; overflow: hidden; flex-shrink: 0;
+      animation: logoGlow 3.5s ease-in-out infinite;
+      background: linear-gradient(135deg, #f3e8ff, #ede9fe);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .header-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+    .logo-fallback { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; background: linear-gradient(135deg, #a855f7, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #e9d5ff; letter-spacing: 0.02em; }
+    .tagline { font-size: 12px; color: #b49dd4; margin-top: 1px; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(20,14,40,0.8); border: 1px solid rgba(168,85,247,0.3);
+      border-radius: 100px; padding: 9px 18px;
+      font-size: 13px; font-weight: 600; color: #c084fc;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 2px 10px rgba(120,60,220,0.15);
+      transition: all 0.2s; margin-bottom: 20px; touch-action: manipulation;
+      backdrop-filter: blur(8px);
+    }
+    .back-btn:active { transform: scale(0.96); }
+    .sub-head { display: flex; align-items: center; gap: 8px; font-family: 'Cairo', 'Outfit', sans-serif; font-size: 13px; font-weight: 800; color: #c084fc; margin: 14px 0 10px; border-right: 3px solid #a855f7; border-left: none; padding-right: 10px; padding-left: 0; }
+
+    .section-head { text-align: center; margin-bottom: 22px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(90deg, #a855f7, #6366f1);
+      color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      padding: 5px 16px; border-radius: 100px; margin-bottom: 12px;
+      text-transform: uppercase; animation: badgePulse 2.5s ease-in-out infinite;
+    }
+    .page-title { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800; color: #e9d5ff; letter-spacing: -0.02em; }
+    .page-title .accent { background: linear-gradient(90deg, #a855f7, #6366f1, #a855f7); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3s linear infinite; }
+    .title-line { width: 40px; height: 3px; background: linear-gradient(90deg, #a855f7, #6366f1); border-radius: 100px; margin: 10px auto 0; }
+
+    .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #c4a8e8; margin-bottom: 10px; padding-left: 2px; }
+    .group { margin-bottom: 22px; }
+    .group:nth-child(1){animation:fadeUp 0.4s 0.12s ease both}
+    .group:nth-child(2){animation:fadeUp 0.4s 0.2s ease both}
+    .group:nth-child(3){animation:fadeUp 0.4s 0.28s ease both}
+
+    .nav-btn {
+      display: flex; align-items: center; gap: 14px; width: 100%; background: rgba(20,14,40,0.82);
+      border: 1px solid rgba(160,80,255,0.2); border-radius: 18px; padding: 15px 16px; margin-bottom: 10px;
+      text-decoration: none; color: inherit; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 1px 6px rgba(120,60,220,0.1); touch-action: manipulation; -webkit-appearance: none; background-clip: padding-box;
+      backdrop-filter: blur(10px);
+    }
+    .nav-btn:active { transform: scale(0.97); box-shadow: 0 2px 12px rgba(120,60,220,0.14); }
+
+    .icon-wrap { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 22px; }
+    .ic-purple  { background: linear-gradient(135deg, #f3e8ff, #ede9fe); }
+    .ic-indigo  { background: linear-gradient(135deg, #eef2ff, #e0e7ff); }
+    .ic-pink    { background: linear-gradient(135deg, #fdf2f8, #fce7f3); }
+    .ic-emerald { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+    .ic-amber   { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+
+    .btn-content { flex: 1; }
+    .btn-title { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; color: #e9d5ff; letter-spacing: 0.01em; }
+    .btn-sub { font-size: 12px; color: #b49dd4; margin-top: 3px; }
+    .btn-arrow { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #f3e8ff, #ede9fe); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; color: #a855f7; font-weight: 700; }
+
+    .nav-btn.btn-host { border-color: rgba(168,85,247,0.18); }
+    .nav-btn.btn-host:hover, .nav-btn.btn-host:active {
+      background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      border-color: rgba(168,85,247,0.5);
+      box-shadow: 0 6px 24px rgba(168,85,247,0.18);
+    }
+    .nav-btn.btn-host:hover .btn-arrow { background: linear-gradient(135deg, #a855f7, #7c3aed); color: #fff; }
+    .nav-btn.btn-host:hover .btn-title { color: #7c3aed; }
+
+    .nav-btn.btn-agency { border-color: rgba(99,102,241,0.18); }
+    .nav-btn.btn-agency:hover, .nav-btn.btn-agency:active {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      border-color: rgba(99,102,241,0.5);
+      box-shadow: 0 6px 24px rgba(99,102,241,0.18);
+    }
+    .nav-btn.btn-agency:hover .btn-arrow { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; }
+    .nav-btn.btn-agency:hover .btn-title { color: #4f46e5; }
+
+    .nav-btn.btn-admin { border-color: rgba(245,158,11,0.18); }
+    .nav-btn.btn-admin:hover, .nav-btn.btn-admin:active {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-color: rgba(245,158,11,0.5);
+      box-shadow: 0 6px 24px rgba(245,158,11,0.18);
+    }
+    .nav-btn.btn-admin:hover .btn-arrow { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .nav-btn.btn-admin:hover .btn-title { color: #d97706; }
+
+    .nav-btn.btn-channel { border-color: rgba(5,150,105,0.18); }
+    .nav-btn.btn-channel:hover, .nav-btn.btn-channel:active {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border-color: rgba(5,150,105,0.45);
+      box-shadow: 0 6px 24px rgba(5,150,105,0.15);
+    }
+    .nav-btn.btn-channel:hover .icon-wrap { background: linear-gradient(135deg, #a7f3d0, #6ee7b7); }
+    .nav-btn.btn-channel:hover .btn-arrow { background: linear-gradient(135deg, #059669, #047857); color: #fff; }
+    .nav-btn.btn-channel:hover .btn-title { color: #047857; }
+    .nav-btn.btn-channel:hover .btn-sub { color: #34d399; }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(168,85,247,0.2), transparent); margin: 14px 0 18px; }
+
+    .footer { text-align: center; font-size: 12px; color: #b49dd4; margin-top: 14px; letter-spacing: 0.04em; }
+    .footer .rl { background: linear-gradient(90deg, #a855f7, #6366f1); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3s linear infinite; font-weight: 700; }
+
+    .acc { background: rgba(20,14,40,0.82); border: 1px solid rgba(160,80,255,0.18); border-radius: 18px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(120,60,220,0.1); backdrop-filter: blur(10px); }
+    .acc:nth-child(1){animation:fadeUp 0.4s 0.14s ease both}
+    .acc:nth-child(2){animation:fadeUp 0.4s 0.21s ease both}
+    .acc:nth-child(3){animation:fadeUp 0.4s 0.28s ease both}
+    .acc:nth-child(4){animation:fadeUp 0.4s 0.35s ease both}
+    .acc:nth-child(5){animation:fadeUp 0.4s 0.42s ease both}
+    .acc:nth-child(6){animation:fadeUp 0.4s 0.49s ease both}
+
+    .acc-header { display: flex; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; transition: background 0.2s; user-select: none; touch-action: manipulation; }
+    .acc-header:active { background: rgba(168,85,247,0.04); }
+    .acc-num { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 800; color: #fff; flex-shrink: 0; }
+    .n-purple  { background: linear-gradient(135deg, #a855f7, #6366f1); }
+    .n-indigo  { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+    .n-emerald { background: linear-gradient(135deg, #10b981, #059669); }
+    .n-amber   { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .n-pink    { background: linear-gradient(135deg, #ec4899, #be185d); }
+    .n-red     { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+    .acc-title { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; color: #e9d5ff; flex: 1; line-height: 1.3; letter-spacing: -0.01em; }
+    .acc-chevron { font-size: 20px; color: #a855f7; transition: transform 0.3s; flex-shrink: 0; }
+    .acc.open .acc-chevron { transform: rotate(180deg); }
+    .acc-body { display: none; padding: 0 16px 16px; animation: accOpen 0.3s ease; }
+    .acc.open .acc-body { display: block; }
+
+    .tbl-wrap { overflow-x: visible; margin-bottom: 10px; border-radius: 12px; }
+    .tbl { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; }
+    .tbl thead tr { background: linear-gradient(90deg, rgba(168,85,247,0.15), rgba(99,102,241,0.12)); }
+    .tbl th { padding: 8px 6px; font-size: 9px; font-weight: 700; color: #5b21b6; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; white-space: nowrap; }
+    .tbl td { padding: 8px 6px; font-size: 12px; color: #d1c4e9; border-bottom: 1px solid rgba(168,85,247,0.08); word-break: break-word; }
+    .tbl tr:last-child td { border-bottom: none; }
+    .tbl tr:nth-child(even) td { background: rgba(168,85,247,0.03); }
+
+    .val-gold { color: #d97706; font-weight: 700; }
+    .val-green { color: #059669; font-weight: 700; }
+    .val-pink { color: #db2777; font-weight: 700; }
+    .val-purple { color: #7c3aed; font-weight: 700; }
+    .val-red { color: #dc2626; font-weight: 700; }
+    .hl-gold { color: #d97706; font-weight: 700; }
+    .hl-green { color: #059669; font-weight: 700; }
+    .hl-purple { color: #7c3aed; font-weight: 700; }
+    .hl-pink { color: #db2777; font-weight: 700; }
+    .hl-red { color: #dc2626; font-weight: 700; }
+
+    .example-box, .info-box { background: linear-gradient(135deg, rgba(168,85,247,0.12), rgba(99,102,241,0.08)); border: 1px solid rgba(168,85,247,0.25); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+    .example-label, .info-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #c084fc; text-transform: uppercase; margin-bottom: 6px; }
+    .example-box p, .info-box p { font-size: 13px; color: #d1c4e9; line-height: 1.65; }
+
+    .strict-box { background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(220,38,38,0.06)); border: 1px solid rgba(239,68,68,0.28); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+    .strict-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #f87171; text-transform: uppercase; margin-bottom: 6px; }
+    .strict-box p { font-size: 13px; color: #d1c4e9; line-height: 1.65; }
+
+    .amber-box { background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(217,119,6,0.07)); border: 1px solid rgba(245,158,11,0.28); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+    .amber-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #fbbf24; text-transform: uppercase; margin-bottom: 6px; }
+    .amber-box p { font-size: 13px; color: #d1c4e9; line-height: 1.65; }
+
+    .green-box { background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(5,150,105,0.07)); border: 1px solid rgba(16,185,129,0.28); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+    .green-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #34d399; text-transform: uppercase; margin-bottom: 6px; }
+    .green-box p { font-size: 13px; color: #d1c4e9; line-height: 1.65; }
+
+    .blist { list-style: none; margin: 8px 0; }
+    .blist li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #d1c4e9; line-height: 1.6; padding: 4px 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .dot-green  { background: #10b981; }
+    .dot-gold   { background: #d97706; }
+    .dot-purple { background: #a855f7; }
+    .dot-pink   { background: #ec4899; }
+    .dot-red    { background: #ef4444; }
+    .dot-blue   { background: #3b82f6; }
+    .dot-amber  { background: #f59e0b; }
+
+    .stat-row { display: flex; gap: 10px; margin: 10px 0; }
+    .stat-chip { flex: 1; background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(99,102,241,0.06)); border: 1px solid rgba(168,85,247,0.14); border-radius: 10px; padding: 10px 12px; text-align: center; }
+    .stat-chip .sv { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #7c3aed; }
+    .stat-chip .sl { font-size: 11px; color: #9882c0; margin-top: 2px; }
+
+    .time-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+    .time-chip { flex: 1; background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(99,102,241,0.07)); border: 1px solid rgba(168,85,247,0.2); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .time-chip .tc-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9882c0; margin-bottom: 4px; }
+    .time-chip .tc-val { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 800; color: #7c3aed; }
+    .time-chip .tc-tz { font-size: 11px; color: #a855f7; margin-top: 2px; font-weight: 600; }
+    .time-arrow { font-size: 18px; color: #a855f7; flex-shrink: 0; }
+
+    .nlist { list-style: none; margin: 8px 0; counter-reset: nlist; }
+    .nlist li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #d1c4e9; line-height: 1.6; padding: 5px 0; counter-increment: nlist; }
+    .nlist li::before { content: counter(nlist); min-width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  </style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- Desert Night Background -->
+<svg id="desert-bg" viewBox="0 0 414 896" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050210"/>
+      <stop offset="60%" stop-color="#0d0a28"/>
+      <stop offset="100%" stop-color="#1a0f35"/>
+    </linearGradient>
+    <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4923a"/>
+      <stop offset="100%" stop-color="#7a4e1a"/>
+    </linearGradient>
+    <linearGradient id="duneShadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4a2e0a" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#c4923a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffde0" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#ffd95e" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffa500" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="414" height="896" fill="url(#skyGrad)"/>
+
+  <!-- Stars scattered -->
+  <g fill="white">
+    <circle cx="30" cy="40" r="0.8" opacity="0.9" style="animation:starPulse 3s 0.1s infinite"/>
+    <circle cx="80" cy="18" r="1.2" opacity="0.8" style="animation:starPulse 4s 0.5s infinite"/>
+    <circle cx="140" cy="55" r="0.7" opacity="0.7" style="animation:starPulse 2.5s 1s infinite"/>
+    <circle cx="200" cy="22" r="1" opacity="0.9" style="animation:starPulse 3.5s 0.2s infinite"/>
+    <circle cx="260" cy="45" r="0.8" opacity="0.6" style="animation:starPulse 4s 0.8s infinite"/>
+    <circle cx="310" cy="15" r="1.1" opacity="0.85" style="animation:starPulse 3s 1.2s infinite"/>
+    <circle cx="370" cy="60" r="0.7" opacity="0.75" style="animation:starPulse 2.8s 0.4s infinite"/>
+    <circle cx="55" cy="90" r="0.9" opacity="0.65" style="animation:starPulse 3.2s 0.7s infinite"/>
+    <circle cx="120" cy="110" r="0.6" opacity="0.8" style="animation:starPulse 4.5s 0s infinite"/>
+    <circle cx="175" cy="85" r="1" opacity="0.9" style="animation:starPulse 3s 1.5s infinite"/>
+    <circle cx="240" cy="100" r="0.7" opacity="0.7" style="animation:starPulse 2.5s 0.3s infinite"/>
+    <circle cx="300" cy="78" r="0.9" opacity="0.85" style="animation:starPulse 3.8s 0.9s infinite"/>
+    <circle cx="390" cy="30" r="1" opacity="0.6" style="animation:starPulse 4s 1.1s infinite"/>
+    <circle cx="18" cy="130" r="0.8" opacity="0.7" style="animation:starPulse 3.5s 0.6s infinite"/>
+    <circle cx="95" cy="145" r="1.1" opacity="0.5" style="animation:starPulse 2.8s 1.4s infinite"/>
+    <circle cx="340" cy="110" r="0.7" opacity="0.8" style="animation:starPulse 3s 0s infinite"/>
+    <circle cx="400" cy="95" r="0.9" opacity="0.65" style="animation:starPulse 4.2s 0.5s infinite"/>
+    <circle cx="160" cy="130" r="0.6" opacity="0.9" style="animation:starPulse 3.1s 1.3s infinite"/>
+    <!-- Sparkle stars (4-pointed) -->
+    <path d="M50 160 L51.5 163 L55 164.5 L51.5 166 L50 169 L48.5 166 L45 164.5 L48.5 163 Z" fill="white" opacity="0.9" style="animation:starPulse 3s 0.2s infinite"/>
+    <path d="M350 50 L351.2 52.8 L354 54 L351.2 55.2 L350 58 L348.8 55.2 L346 54 L348.8 52.8 Z" fill="white" opacity="0.85" style="animation:starPulse 4s 1s infinite"/>
+    <path d="M220 70 L221 72.5 L223.5 73.5 L221 74.5 L220 77 L219 74.5 L216.5 73.5 L219 72.5 Z" fill="white" opacity="0.7" style="animation:starPulse 3.5s 0.5s infinite"/>
+  </g>
+
+  <!-- Moon with glow -->
+  <circle cx="340" cy="100" r="50" fill="url(#moonGlow)" opacity="0.4"/>
+  <circle cx="340" cy="100" r="28" fill="#fffde0" style="animation:moonGlow 5s ease-in-out infinite" filter="url(#glow)"/>
+  <!-- Moon craters -->
+  <circle cx="330" cy="94" r="4" fill="#f0e080" opacity="0.5"/>
+  <circle cx="348" cy="108" r="3" fill="#f0e080" opacity="0.4"/>
+  <circle cx="338" cy="112" r="2" fill="#f0e080" opacity="0.3"/>
+  <!-- Crescent shadow -->
+  <circle cx="347" cy="97" r="22" fill="#0d0a28" opacity="0.55"/>
+
+  <!-- Islamic Geometric Star pattern (decorative, subtle) -->
+  <g opacity="0.06" transform="translate(30,200)">
+    <polygon points="20,0 23,10 33,10 25,16 28,26 20,20 12,26 15,16 7,10 17,10" fill="#ffd700"/>
+  </g>
+  <g opacity="0.05" transform="translate(360,180)">
+    <polygon points="20,0 23,10 33,10 25,16 28,26 20,20 12,26 15,16 7,10 17,10" fill="#ffd700"/>
+  </g>
+
+  <!-- Back dunes (darker) -->
+  <path d="M0 720 Q60 640 140 680 Q220 720 300 650 Q370 590 414 630 L414 896 L0 896 Z" fill="#3d2205" opacity="0.9"/>
+
+  <!-- Mid dunes -->
+  <path d="M0 780 Q80 710 180 740 Q280 770 360 700 Q390 680 414 695 L414 896 L0 896 Z" fill="#7a4e1a"/>
+
+  <!-- Shadow on mid dune -->
+  <path d="M200 730 Q280 700 360 700 Q390 680 414 695 L414 770 Q380 750 340 760 Q270 785 200 760 Z" fill="url(#duneShadow)" opacity="0.5"/>
+
+  <!-- Front dune -->
+  <path d="M0 830 Q100 780 220 810 Q330 840 414 790 L414 896 L0 896 Z" fill="url(#sandGrad)"/>
+  <!-- Sand texture ripples -->
+  <path d="M20 860 Q80 855 140 862 Q200 869 260 858 Q320 848 380 856" stroke="#d4a44a" stroke-width="1" fill="none" opacity="0.4"/>
+  <path d="M10 875 Q70 870 130 877 Q190 884 250 873 Q310 863 370 872 Q395 878 414 875" stroke="#d4a44a" stroke-width="0.8" fill="none" opacity="0.3"/>
+  <path d="M0 890 Q60 886 120 893 Q180 900 240 889 Q300 879 360 888 Q387 894 414 892" stroke="#c49030" stroke-width="0.8" fill="none" opacity="0.25"/>
+
+  <!-- Palm tree (left) -->
+  <g transform="translate(48, 760)" style="animation: palmSway 4s ease-in-out infinite">
+    <!-- Trunk -->
+    <path d="M10 80 Q8 60 11 40 Q9 20 12 0" stroke="#5a3210" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- Fronds -->
+    <path d="M12 5 Q-10 -15 -28 -10" stroke="#2d6a2d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M12 5 Q5 -22 -5 -32" stroke="#2d6a2d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M12 5 Q22 -20 18 -35" stroke="#2d6a2d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M12 5 Q30 -10 42 -5" stroke="#2d6a2d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M12 5 Q28 5 38 15" stroke="#2d6a2d" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M12 5 Q-15 5 -25 18" stroke="#2d6a2d" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Frond leaves -->
+    <path d="M-10 -13 Q-20 -8 -28 -10 Q-20 -16 -10 -13" fill="#1a5c1a" opacity="0.8"/>
+    <path d="M3 -25 Q0 -32 -5 -32 Q0 -27 3 -25" fill="#1a5c1a" opacity="0.8"/>
+    <path d="M17 -28 Q20 -35 18 -35 Q15 -29 17 -28" fill="#1a5c1a" opacity="0.8"/>
+    <path d="M28 -4 Q38 -2 42 -5 Q35 -10 28 -4" fill="#1a5c1a" opacity="0.8"/>
+  </g>
+
+  <!-- Foreground sand dune overlay at very bottom -->
+  <path d="M0 880 Q50 870 100 878 Q150 886 200 876 Q270 862 330 874 Q370 882 414 876 L414 896 L0 896 Z" fill="#9c6420" opacity="0.6"/>
+</svg>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- ═══════════════ PAGE 1: HOME ═══════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="header-card">
+    <div class="header-logo">
+      <img src="RizzLive.png" alt="Rizz Live" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="logo-fallback" style="display:none">R</span>
+    </div>
+    <div>
+      <div class="brand">RIZZ LIVE</div>
+      <div class="tagline" data-i18n="tagline">Live Streaming Platform</div>
+    </div>
+  </div>
+
+  <div class="section-head" style="animation:fadeUp 0.4s 0.06s ease both;">
+    <div class="badge">📋 الوثائق الرسمية</div>
+    <div class="page-title">Rizz Live <span class="accent">السياسات</span></div>
+    <div class="title-line"></div>
+  </div>
+
+  <div class="group">
+    <div class="section-label">السياسات</div>
+    <button class="nav-btn btn-host" onclick="showPage('page-host')">
+      <div class="icon-wrap ic-purple">🎙️</div>
+      <div class="btn-content">
+        <div class="btn-title">سياسة المضيف</div>
+        <div class="btn-sub">قواعد وإرشادات المضيفين</div>
+      </div>
+      <div class="btn-arrow">‹</div>
+    </button>
+    <button class="nav-btn btn-agency" onclick="showPage('page-agency')">
+      <div class="icon-wrap ic-indigo">🏢</div>
+      <div class="btn-content">
+        <div class="btn-title">سياسة الوكالة</div>
+        <div class="btn-sub">شروط وأحكام الوكالة</div>
+      </div>
+      <div class="btn-arrow">‹</div>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="group">
+    <div class="section-label">التواصل</div>
+    <div class="nav-btn btn-channel" onclick="openLink('https://chat.whatsapp.com/Lf1CgwSUZSRKamClwBOBWQ')" role="link" style="cursor:pointer;">
+      <div class="icon-wrap ic-emerald">📢</div>
+      <div class="btn-content">
+        <div class="btn-title">انضم إلى القناة الرسمية</div>
+        <div class="btn-sub">تحديثات يومية على واتساب</div>
+      </div>
+      <div class="btn-arrow">‹</div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="rl">Rizz Live</span> &nbsp;·&nbsp; جميع الحقوق محفوظة</div>
+</div>
+
+
+<!-- ═══════════════ PAGE 2: HOST POLICY ═══════════════ -->
+<div class="page" id="page-host">
+  <div class="header-card">
+    <div class="header-logo">
+      <img src="RizzLive.png" alt="Rizz Live" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="logo-fallback" style="display:none">R</span>
+    </div>
+    <div><div class="brand">RIZZ LIVE</div><div class="tagline">منصة البث المباشر</div></div>
+  </div>
+  <button class="back-btn" onclick="showPage('page-home')">› رجوع</button>
+  <div class="section-head">
+    <div class="badge">🎙 إرشادات المضيف</div>
+    <div class="page-title">سياسة <span class="accent">المضيف</span></div>
+    <div class="title-line"></div>
+  </div>
+
+  <!-- S1: Salary Structure -->
+  <div class="acc open" id="h-acc1">
+    <div class="acc-header" onclick="toggle('h-acc1')">
+      <div class="acc-num n-purple">1</div>
+      <div class="acc-title">هيكل راتب المضيف</div>
+      <div class="acc-chevron">⌄</div>
+    </div>
+    <div class="acc-body">
+      <div class="sub-head">1.1 هدية شخصية حصة</div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>الحصة الأساسية</th></tr></thead>
+          <tbody><tr><td>حصة المضيف &nbsp;<span class="val-green">100%</span></td></tr></tbody>
+        </table>
+      </div>
+      <ul class="blist">
+        <li><span class="dot dot-green"></span><span>100% هدية شخصية حصة من المشاهدين خلال البث المباشر</span></li>
+        <li><span class="dot dot-green"></span><span>تتم إضافة جميع الهدايا الافتراضية إلى حساب المضيف على شكل روبي</span></li>
+      </ul>
+      <div class="example-box">
+        <div class="example-label">🔥 مثال</div>
+        <p>إذا أرسل المشاهد <span class="hl-gold">10,000 عملة</span> خلال بث مباشر، فسيحصل المضيف على <span class="hl-gold">10,000 روبي</span>.</p>
+      </div>
+      <div class="amber-box">
+        <div class="amber-label">💱 نسبة التحويل</div>
+        <p><span class="hl-gold">2,000 روبية = 1 دولار أمريكي</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: Reward Rally -->
+  <div class="acc" id="h-acc2">
+    <div class="acc-header" onclick="toggle('h-acc2')">
+      <div class="acc-num n-indigo">2</div>
+      <div class="acc-title">تجمع المكافآت</div>
+      <div class="acc-chevron">⌄</div>
+    </div>
+    <div class="acc-body">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>الحد الأدنى لهدف المضيف</th><th>الوقت الصحيح</th><th>مكافأة روبي اليومية</th></tr></thead>
+          <tbody><tr><td><span class="val-gold">100 ألف</span></td><td><span class="val-pink">1 ساعة</span></td><td><span class="val-green">40%</span></td></tr></tbody>
+        </table>
+      </div>
+      <ul class="blist" style="margin-top:10px;">
+        <li><span class="dot dot-purple"></span><span>يدعم الحدث فقط مثنى البث المباشر في الشرق الأوسط تحت النقابات الرسمية المسجلة على المنصة</span></li>
+        <li><span class="dot dot-green"></span><span>يحصل المبثوثون على مكافأة بنسبة <strong>40%</strong> عندما يكسبون أكثر من <strong>100 ألف روبي</strong> ولديهم ساعة واحدة من النشاط على الميكروفون</span></li>
+        <li><span class="dot dot-pink"></span><span>لا توجد مكافأة للدخل اليومي أقل من 100 ألف روبي</span></li>
+        <li><span class="dot dot-gold"></span><span>المزيد من البث، المزيد من الأرباح، بدون حدود، بدون شروط خفية</span></li>
+      </ul>
+      <div class="sub-head" style="color:#6366f1;border-color:#6366f1;">القواعد الأساسية</div>
+      <ul class="blist">
+        <li><span class="dot dot-purple"></span><span><strong>التأهيل المسبق الإلزامي:</strong> للتأهل لمكافأة المهمة اليومية، يجب على المضيف إكمال الحد الأدنى من <strong>1 ساعة</strong> من البث المباشر الصحيح خلال يوم طبيعي واحد (00:00 - 23:59 بتوقيت الشرق الأوسط)</span></li>
+        <li><span class="dot dot-purple"></span><span><strong>عتبة الدخل:</strong> بالإضافة إلى متطلبات المدة الصحيحة، يجب أن يصل إجمالي دخل روبي اليومي من البث المباشر إلى <strong>100K</strong> أو يتجاوزه في نفس اليوم الطبيعي</span></li>
+        <li><span class="dot dot-purple"></span><span><strong>أساس المكافآت:</strong> سيتم حساب المكافآت المؤهلة بشكل صارم بناءً على إجمالي روبي المتدفق اليومي المباشر الصالح للمضيف المؤهل للليوم المؤهل. الإصدار التلقائي: سيتم إضافة المكافأة مباشرة إلى حسابك في <strong>00:00 PST</strong> في اليوم التالي</span></li>
+        <li><span class="dot dot-purple"></span><span><strong>الإصدار التلقائي:</strong> سيتم إضافة المكافأة مباشرة إلى حسابك، لا يتطلب مراجعة دورية</span></li>
+      </ul>
+      <div class="example-box">
+        <div class="example-label">🔥 مثال</div>
+        <p>إذا حصل المضيف على <span class="hl-gold">500 ألف روبي</span>، الإجمالي = <span class="hl-gold">500K + (500,000 × 40%) = 700,000 روبي</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: New Host Guarantee -->
+  <div class="acc" id="h-acc3">
+    <div class="acc-header" onclick="toggle('h-acc3')">
+      <div class="acc-num n-emerald">3</div>
+      <div class="acc-title">ضمان المضيف الجديد سياسة</div>
+      <div class="acc-chevron">⌄</div>
+    </div>
+    <div class="acc-body">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Cycle</th><th>مهمة روبي أسبوعية</th><th>أيام صالحة</th><th>ساعات صالحة</th><th>الضمان</th></tr></thead>
+          <tbody>
+            <tr><td>الأسبوع 1</td><td>0</td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$5</span></td></tr>
+            <tr><td>الأسبوع 2</td><td><span class="val-gold">50,000</span></td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$5</span></td></tr>
+            <tr><td>الأسبوع 3</td><td><span class="val-gold">100,000</span></td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$5</span></td></tr>
+            <tr><td>الأسبوع 4</td><td><span class="val-gold">150,000</span></td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$5</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="blist" style="margin-top:10px;">
+        <li><span class="dot dot-green"></span><span>يجب على كل مضيف جديد اجتياز المراجعة التشغيلية والموافقة عند الانضمام إلى المنصة ليكون مؤهلاً</span></li>
+        <li><span class="dot dot-pink"></span><span>المضيفون الجدد الذين تمت الموافقة عليهم ليس لديهم متطلبات حد أدنى للمهام في الأسبوع الأول</span></li>
+        <li><span class="dot dot-pink"></span><span>من الأسبوع الثاني فصاعداً، تزداد أهداف المهام الأسبوعية تدريجياً:</span></li>
+        <li><span class="dot dot-pink"></span><span><strong>الأسبوع 2:</strong> 50,000 روبي</span></li>
+        <li><span class="dot dot-pink"></span><span><strong>الأسبوع 3:</strong> 100,000 روبي</span></li>
+        <li><span class="dot dot-pink"></span><span><strong>الأسبوع 4:</strong> 150,000 روبي</span></li>
+        <li><span class="dot dot-purple"></span><span>عدم إكمال المهمة الأسبوعية لا يؤثر على الأهلية لسياسة الضمان في الأسبوع التالي</span></li>
+        <li><span class="dot dot-gold"></span><span>إذا فشل المضيف في تلبية متطلبات المدة والمهام، يتم حساب الراتب وفقاً للسياسة الأساسية</span></li>
+        <li><span class="dot dot-red"></span><span>من <strong>الأسبوع الخامس</strong> فصاعداً، يتم حساب راتب المضيف وفقاً للسياسة الأساسية فصاعداً</span></li>
+        <li><span class="dot dot-blue"></span><span>بالنسبة للمؤدين البارزين، قد يقوم مدير المضيف بتعديل مرحلة المضيف حسب تقديره</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- S4: Sensual Category -->
+  <div class="acc" id="h-acc4">
+    <div class="acc-header" onclick="toggle('h-acc4')">
+      <div class="acc-num n-pink">4</div>
+      <div class="acc-title">بوليصة ضمان استضافة الفئة الحسية</div>
+      <div class="acc-chevron">⌄</div>
+    </div>
+    <div class="acc-body">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Cycle</th><th>مهمة روبي أسبوعية</th><th>أيام صالحة</th><th>ساعات صالحة</th><th>الضمان</th></tr></thead>
+          <tbody>
+            <tr><td>الأسبوع A (1)</td><td>0</td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$15</span></td></tr>
+            <tr><td>الأسبوع B (2)</td><td><span class="val-gold">100,000</span></td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$15</span></td></tr>
+            <tr><td>الأسبوع C (3)</td><td><span class="val-gold">150,000</span></td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$15</span></td></tr>
+            <tr><td>الأسبوع D (4)</td><td><span class="val-gold">200,000</span></td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$15</span></td></tr>
+            <tr><td>الأسبوع E (5+)</td><td><span class="val-gold">300,000</span></td><td style="text-align:center"><span class="val-pink">4</span></td><td style="text-align:center"><span class="val-pink">10</span></td><td><span class="val-green">$15</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="blist" style="margin-top:10px;">
+        <li><span class="dot dot-green"></span><span>يجب على المضيفين اجتياز اجتياز المراجعة التشغيلية والموافقة عليهم، فقط أولئك الذين يستوفون المتطلبات الم يمكن المشاركة</span></li>
+        <li><span class="dot dot-pink"></span><span>يجب على كل مضيف جديد اجتياز اجتياز المراجعة التشغيلية والموافقة عند الانضمام إلى المنصة ليكون مؤهلاً</span></li>
+        <li><span class="dot dot-pink"></span><span>المضيفون الجدد الذين تمت الموافقة عليهم ليس لديهم متطلبات حد أدنى للمهام في الأسبوع الأول و</span></li>
+        <li><span class="dot dot-pink"></span><span>من الأسبوع الثاني فصاعداً، تزداد أهداف المهام الأسبوعية تدريجياً:</span></li>
+        <li><span class="dot dot-pink"></span><span>الأسبوع 2: 100,000 روبي &nbsp;|&nbsp; الأسبوع 3: 150,000 روبي &nbsp;|&nbsp; الأسبوع 4: 200,000 روبي &nbsp;|&nbsp; الأسبوع 5 وما بعد: 300,000 روبي</span></li>
+        <li><span class="dot dot-purple"></span><span>عدم إكمال المهمة الأسبوعية لا يؤثر على الأهلية لسياسة الضمان في الأسبوع التالي. على سبيل المثال: في حالة عدم إكمال مهمة الأسبوع الثاني، يتم حساب الراتب حسب السياسة الأساسية، ولكن إذا تم إكمال مهمة الأسبوع الثالث من 100,000 روبي، فسيظل المضيف</span></li>
+        <li><span class="dot dot-gold"></span><span>إذا فشل المضيف في تلبية متطلبات المدة والمهام، يتم حساب الراتب وفقاً للسياسة الأساسية</span></li>
+      </ul>
+      <div class="divider"></div>
+      <div class="sub-head" style="color:#ec4899;border-color:#ec4899;">4.1 المتطلبات</div>
+      <ul class="blist">
+        <li><span class="dot dot-green"></span><span>صورة جيدة، مظهر أنيق، ملابس مناسبة، تتوافق مع توضع المنصة</span></li>
+        <li><span class="dot dot-green"></span><span>موقف جاد تجاه عمل البث المباشر، والالتزام بجداول البث المباشر</span></li>
+        <li><span class="dot dot-green"></span><span>بيئة حية نظيفة ومرتبة، بدون فوضى، لضمان وضوح الفيديو والصوت</span></li>
+        <li><span class="dot dot-green"></span><span>التفاعل النشط، الردود في الوقت المناسب على تعليقات الجمهور وأسئلته</span></li>
+        <li><span class="dot dot-green"></span><span>التعاون مع متطلبات فريق VIVA التشغيلي، والمشاركة النشطة في الأنشطة الت</span></li>
+      </ul>
+      <div class="divider"></div>
+      <div class="sub-head" style="color:#ef4444;border-color:#ef4444;">4.2 إزالة المضيفين من سياسة الضمان</div>
+      <ul class="blist">
+        <li><span class="dot dot-red"></span><span>الفشل في البث المباشر في الأوقات المحددة لفترات طويلة، مثل إظهار مواقف سلبية أو إظهار بيئة أثناء البث</span></li>
+        <li><span class="dot dot-red"></span><span>الموقف السيئ تجاه المشاهدين، تجاهل أو الرد بشكل ضار على أسئلة المشاهدين وملا</span></li>
+        <li><span class="dot dot-red"></span><span>بيئة المعيشية فوضوية بشكل مستمر، مما يعيق تجربة المشاهدة، مع عدم</span></li>
+        <li><span class="dot dot-red"></span><span>الرفض التعاون مع توجيهات الفريق التشغيلي، مثل رفض المشاركة في الأحداث الرئيسية أو الفشل في</span></li>
+        <li><span class="dot dot-red"></span><span>تؤثر الانقطاعات المتكررة أو سوء جودة الفيديو/الصوت أثناء البث بسبب مشكلات في الأجهزة أو الشبكة السلبي</span></li>
+        <li><span class="dot dot-red"></span><span>تنتهك سياسات إدارة محتوى المنصة، القوانين أو اللوائح، نشر معلومات لا الحصر</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- S5: Management Rules -->
+  <div class="acc" id="h-acc5">
+    <div class="acc-header" onclick="toggle('h-acc5')">
+      <div class="acc-num n-amber">5</div>
+      <div class="acc-title">القواعد الإدارية</div>
+      <div class="acc-chevron">⌄</div>
+    </div>
+    <div class="acc-body">
+      <ul class="blist">
+        <li><span class="dot dot-gold"></span><span><strong>نسبة السحب:</strong> <span class="hl-gold">20,000 روبية = 1 دولار أمريكي</span></span></li>
+        <li><span class="dot dot-gold"></span><span>يتم تسوية <strong>الراتب والعمولة</strong> شهرياً قبل <strong>العاشر من الشهر التالي</strong></span></li>
+        <li><span class="dot dot-red"></span><span>يُحظر استخدام معرفات مضيف متعددة — سيتم إلغاء المكافآت والرواتب إذا تم اكتشاف ذلك</span></li>
+        <li><span class="dot dot-red"></span><span>يجب على الوكالات عدم استغلال ثغرات النظام أو الأعطال لتحقيق ربح غير مشروع</span></li>
+      </ul>
+      <div class="divider"></div>
+      <div class="sub-head">5.1 سياسة البث الصالح</div>
+      <ul class="blist">
+        <li><span class="dot dot-green"></span><span>يجب أن يكون وجه المضيف مرئياً بوضوح على الكاميرا في جميع الأوقات</span></li>
+        <li><span class="dot dot-green"></span><span>الحفاظ على اتصال إنترنت مستقر طوال الجلسة</span></li>
+        <li><span class="dot dot-green"></span><span>صوت واضح ومسموع بدون ضوضاء خلفية كبيرة</span></li>
+        <li><span class="dot dot-green"></span><span>إضاءة مناسبة تضمن رؤية المضيف بوضوح</span></li>
+        <li><span class="dot dot-green"></span><span>خلفية نظيفة ومنظمة واحترافية</span></li>
+        <li><span class="dot dot-green"></span><span>التفاعل النشط مع المشاهدين — التحدث والرد على التعليقات</span></li>
+      </ul>
+      <div class="divider"></div>
+      <div class="sub-head" style="color:#ef4444;border-color:#ef4444;">5.2 المحظورات الصارمة</div>
+      <ul class="blist">
+        <li><span class="dot dot-red"></span><span>الإساءة اللفظية أو اللغة المسيئة أو الضارة تجاه المشاهدين أو الآخرين</span></li>
+        <li><span class="dot dot-red"></span><span>السلوك المبتذل أو غير اللائق خلال الجلسات المباشرة</span></li>
+        <li><span class="dot dot-red"></span><span>الإيماءات الفاحشة أو السلوك غير اللائق</span></li>
+        <li><span class="dot dot-red"></span><span>تشغيل حسابات مضيفين متعددة للحصول على مزايا غير عادلة</span></li>
+        <li><span class="dot dot-red"></span><span>استغلال ثغرات المنصة أو الأخطاء لتحقيق مكاسب شخصية</span></li>
+      </ul>
+      <div class="divider"></div>
+      <div class="sub-head" style="color:#dc2626;border-color:#dc2626;">5.3 المخالفة والعقوبة</div>
+      <ul class="blist">
+        <li><span class="dot dot-red"></span><span>أكثر من <strong>5 مخالفات</strong> لسياسة المنصة = خرق جسيم لإرشادات المنصة</span></li>
+        <li><span class="dot dot-red"></span><span>قد تقوم المنصة <strong>بخصم الراتب</strong> جزئياً أو كلياً حسب خطورة المخالفة</span></li>
+        <li><span class="dot dot-red"></span><span>قد تقوم المنصة <strong>بإلغاء الدفعة الشهرية بالكامل</strong></span></li>
+        <li><span class="dot dot-red"></span><span>الحالات المتطرفة أو المتكررة ← <strong>تعليق الحساب بشكل دائم</strong></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 &nbsp;<span class="rl">Rizz Live</span> &nbsp;·&nbsp; جميع الحقوق محفوظة</div>
+</div>
+
+
+<!-- ═══════════════ PAGE 3: AGENCY POLICY ═══════════════ -->
+<div class="page" id="page-agency">
+  <div class="header-card">
+    <div class="header-logo">
+      <img src="RizzLive.png" alt="Rizz Live" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="logo-fallback" style="display:none">R</span>
+    </div>
+    <div><div class="brand">RIZZ LIVE</div><div class="tagline" data-i18n="tagline">Live Streaming Platform</div></div>
+  </div>
+  <button class="back-btn" onclick="showPage('page-home')">‹ <span data-i18n="back">Back</span></button>
+  <div class="section-head">
+    <div class="badge" data-i18n="badge_agency">🏢 Agency Guidelines</div>
+    <div class="page-title"><span data-i18n="agency_word">Agency</span> <span class="accent" data-i18n="policy_word">Policy</span></div>
+    <div class="title-line"></div>
+  </div>
+
+  <!-- A1: Agency Commission -->
+  <div class="acc open" id="a-acc1">
+    <div class="acc-header" onclick="toggle('a-acc1')">
+      <div class="acc-num n-purple">1</div>
+      <div class="acc-title">Agency Commission Structure</div>
+      <div class="acc-chevron">⌄</div>
+    </div>
+    <div class="acc-body">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Level</th><th>Monthly Target (Ruby)</th><th>Commission</th></tr></thead>
+          <tbody>
+            <tr><td><span class="val-pink">L1</span></td><td>&lt; 5M</td><td><span class="val-green">10%</span></td></tr>
+            <tr><td><span class="val-pink">L2</span></td><td>5M – 20M</td><td><span class="val-green">12%</span></td></tr>
+            <tr><td><span class="val-pink">L3</span></td><td>20M – 50M</td><td><span class="val-green">14%</span></td></tr>
+            <tr><td><span class="val-pink">L4</span></td><td>50M – 100M</td><td><span class="val-green">17%</span></td></tr>
+            <tr><td><span class="val-pink">L5</span></td><td>≥ 100M</td><td><span class="val-green">20%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="amber-box" style="margin-top:12px;">
+        <div class="amber-label">💡 How it Works</div>
+        <p><strong>10% commission</strong> credited instantly to agents. The remaining gap commission — based on the agency's final monthly target — is settled in the <strong>first week of the following month</strong>.</p>
+      </div>
+      <div class="example-box">
+        <div class="example-label">🔥 Example</div>
+        <p>If monthly income is <span class="hl-gold">25M</span>, final commission = <span class="hl-gold">25M × 14%</span>. Agency receives 10% daily and the <strong>remaining 4% (25M × 4%)</strong> is paid on the 1st of next month.</p>
+      </div>
+      <div class="divider"></div>
+      <div class="sub-head">Commission Tiers (Hierarchical)</div>
+      <ul class="blist">
+        <li><span class="dot dot-purple"></span><span>Commission rate upgrades <strong>immediately</strong> when revenue crosses each threshold during the month</span></li>
+        <li><span class="dot dot-green"></span><span>Example: Revenue below 4,999,999 → <strong>10%</strong>. Once it exceeds 5M → rate upgrades to <strong>12%</strong></span></li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- A2: Agency Change Rules -->
+  <div class="acc" id="a-acc3">
+    <div class="acc-header" onclick="toggle('a-acc3')">
+      <div class="acc-num n-emerald">2</div>
+      <div class="acc-title">Agency Change Rules</div>
+      <div class="acc-chevron">⌄</div>
+    </div>
+    <div class="acc-body">
+      <p style="font-size:13px;color:#374151;margin-bottom:8px;">A host can change agency if:</p>
+      <ul class="blist">
+        <li><span class="dot dot-purple"></span><span>No activity for <strong>120 days</strong></span></li>
+        <li><span class="dot dot-purple"></span><span>Cannot contact agency for <strong>2 weeks</strong></span></li>
+        <li><span class="dot dot-purple"></span><span>Both Agency &amp; Host sides agree</span></li>
+      </ul>
+      <div class="strict-box">
+        <div class="strict-label">⚠ Important</div>
+        <p>Any cheating or misuse → <span class="hl-red">Warning / Suspension / Ban</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- A3: Platform Rights -->
+  <div class="acc" id="a-acc4">
+    <div class="acc-header" onclick="toggle('a-acc4')">
+      <div class="acc-num n-amber">3</div>
+      <div class="acc-title">Platform Rights & Rules</div>
+      <div class="acc-chevron">⌄</div>
+    </div>
+    <div class="acc-body">
+      <ul class="blist">
+        <li><span class="dot dot-red"></span><span>Platform reserves the right to <strong>adjust incorrect earnings</strong> found during audits</span></li>
+        <li><span class="dot dot-red"></span><span>Platform may <strong>delete fraudulent data</strong> and cancel agency rewards or salary</span></li>
+        <li><span class="dot dot-red"></span><span>Agencies must not exploit system loopholes or platform malfunctions for improper profit</span></li>
+        <li><span class="dot dot-gold"></span><span>Any fraudulent or suspicious data may be nullified <strong>without prior notice</strong></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 &nbsp;<span class="rl">Rizz Live</span> &nbsp;·&nbsp; All Rights Reserved</div>
+</div>
+
+
+
+<script>
+// ── Page navigation ──────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var t = document.getElementById(id);
+  if (t) { t.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+
+function openLink(url) {
+  try {
+    var a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  } catch(e) { window.location.href = url; }
+}
+
+function toggle(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+
+// ── Stars + Walking Camels ───────────────────────
+(function() {
+  var canvas = document.getElementById('stars-canvas');
+  var ctx = canvas.getContext('2d');
+  var W, H;
+  var stars = [];
+  var STAR_COLORS = [
+    '#a855f7','#6366f1','#ec4899','#f59e0b',
+    '#10b981','#3b82f6','#f43f5e','#8b5cf6',
+    '#06b6d4','#84cc16','#fff','#c084fc',
+    '#fbbf24','#34d399','#60a5fa','#f472b6'
+  ];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    stars = [];
+    seedStars();
+    if (camels.length) initCamels();
+  }
+  window.addEventListener('resize', resize);
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function randInt(a, b) { return Math.floor(rand(a, b)); }
+
+  function createStar() {
+    return {
+      x: rand(0, W), y: rand(0, H * 0.65),
+      r: rand(0.6, 2.5),
+      color: STAR_COLORS[randInt(0, STAR_COLORS.length)],
+      phase: rand(0, Math.PI * 2),
+      speed: rand(0.4, 2.2),
+      baseAlpha: rand(0.4, 1.0)
+    };
+  }
+
+  function seedStars() {
+    var count = Math.floor((W * H) / 5000);
+    count = Math.max(80, Math.min(count, 250));
+    for (var i = 0; i < count; i++) stars.push(createStar());
+  }
+
+  // ── Camel drawing ──────────────────────────────
+  // Draws a camel facing LEFT (walking right-to-left)
+  // at position (cx, cy) = ground center, scaled by `sc`
+  // legPhase: 0-1 controls walking leg animation
+  function drawCamel(cx, cy, sc, legPhase, alpha, hasRider) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+    ctx.scale(sc, sc);
+
+    // leg swing angles
+    var swing = Math.sin(legPhase * Math.PI * 2) * 18; // degrees
+    var swingR = -swing;
+
+    // Shadow on ground
+    ctx.save();
+    ctx.globalAlpha = alpha * 0.25;
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 55, 8, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#000';
+    ctx.fill();
+    ctx.restore();
+
+    // ── BACK LEGS ──
+    function drawLeg(ox, swing, color) {
+      ctx.save();
+      ctx.translate(ox, -28);
+      ctx.rotate(swing * Math.PI / 180);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 28);
+      // knee bend
+      var kneeX = Math.sin(swing * Math.PI / 180) * 8;
+      ctx.lineTo(kneeX + 4, 42);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      // hoof
+      ctx.beginPath();
+      ctx.ellipse(kneeX + 4, 44, 7, 3, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#3d200a';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Back legs (pair)
+    drawLeg(-32, swing * 0.8, '#7a4e1a');
+    drawLeg(-22, swingR * 0.8, '#7a4e1a');
+    // Front legs (pair)
+    drawLeg(22, swingR, '#7a4e1a');
+    drawLeg(32, swing, '#7a4e1a');
+
+    // ── BODY ──
+    ctx.beginPath();
+    ctx.ellipse(0, -42, 48, 26, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#b87535';
+    ctx.fill();
+
+    // ── HUMP ──
+    ctx.beginPath();
+    ctx.ellipse(-4, -64, 22, 20, -0.15, 0, Math.PI * 2);
+    ctx.fillStyle = '#9e6128';
+    ctx.fill();
+
+    // ── NECK ──
+    ctx.beginPath();
+    ctx.moveTo(38, -50);
+    ctx.bezierCurveTo(52, -50, 60, -75, 55, -88);
+    ctx.lineWidth = 18;
+    ctx.strokeStyle = '#b87535';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // ── HEAD ──
+    ctx.save();
+    ctx.translate(52, -92);
+    ctx.rotate(0.18);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 16, 11, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#c4843e';
+    ctx.fill();
+    // Snout / lips
+    ctx.beginPath();
+    ctx.ellipse(14, 3, 8, 6, 0.3, 0, Math.PI * 2);
+    ctx.fillStyle = '#b07030';
+    ctx.fill();
+    // Nostril
+    ctx.beginPath();
+    ctx.ellipse(19, 2, 2, 1.5, 0.3, 0, Math.PI * 2);
+    ctx.fillStyle = '#6b3a10';
+    ctx.fill();
+    // Eye
+    ctx.beginPath();
+    ctx.arc(5, -4, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#1a0800';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(6, -5, 1.2, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.fill();
+    // Eyelash
+    ctx.beginPath();
+    ctx.moveTo(3, -7); ctx.lineTo(1, -10);
+    ctx.moveTo(6, -7.5); ctx.lineTo(5, -11);
+    ctx.moveTo(9, -7); ctx.lineTo(9, -10.5);
+    ctx.strokeStyle = '#3d1a00';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    // Ear
+    ctx.beginPath();
+    ctx.ellipse(-8, -9, 5, 7, -0.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#c4843e';
+    ctx.fill();
+    ctx.restore();
+
+    // ── TAIL ──
+    ctx.beginPath();
+    ctx.moveTo(-46, -40);
+    ctx.bezierCurveTo(-58, -35, -62, -20, -55, -10);
+    ctx.strokeStyle = '#8a5520';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    // Tail tuft
+    ctx.beginPath();
+    ctx.arc(-55, -10, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#5a3010';
+    ctx.fill();
+
+    // ── SADDLE BLANKET ──
+    ctx.beginPath();
+    ctx.ellipse(-2, -52, 26, 12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#8b1c1c';
+    ctx.fill();
+    // Gold trim on saddle
+    ctx.beginPath();
+    ctx.ellipse(-2, -52, 26, 12, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = '#ffd700';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    // Saddle pattern dots
+    ctx.fillStyle = '#ffd700';
+    for (var d = -15; d <= 15; d += 10) {
+      ctx.beginPath();
+      ctx.arc(d, -52, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // ── RIDER (optional) ──
+    if (hasRider) {
+      ctx.save();
+      ctx.translate(-2, -88);
+      // Robe body
+      ctx.beginPath();
+      ctx.moveTo(-10, 0);
+      ctx.bezierCurveTo(-14, 20, -12, 36, -8, 38);
+      ctx.lineTo(8, 38);
+      ctx.bezierCurveTo(12, 36, 14, 20, 10, 0);
+      ctx.closePath();
+      ctx.fillStyle = '#f0ece0';
+      ctx.fill();
+      // Arms
+      ctx.beginPath();
+      ctx.moveTo(-10, 8); ctx.lineTo(-20, 22);
+      ctx.moveTo(10, 8); ctx.lineTo(18, 24);
+      ctx.strokeStyle = '#f0ece0';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      // Hands
+      ctx.beginPath();
+      ctx.arc(-20, 22, 5, 0, Math.PI * 2);
+      ctx.arc(18, 24, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#c8834a';
+      ctx.fill();
+      // Head/face
+      ctx.beginPath();
+      ctx.arc(0, -16, 12, 0, Math.PI * 2);
+      ctx.fillStyle = '#c8834a';
+      ctx.fill();
+      // Ghutra (white headscarf)
+      ctx.beginPath();
+      ctx.moveTo(-11, -22);
+      ctx.bezierCurveTo(-13, -30, -5, -30, 0, -28);
+      ctx.bezierCurveTo(5, -30, 13, -30, 11, -22);
+      ctx.bezierCurveTo(14, -14, 12, -5, 8, -2);
+      ctx.bezierCurveTo(10, 2, 6, 5, 0, 4);
+      ctx.bezierCurveTo(-6, 5, -10, 2, -8, -2);
+      ctx.bezierCurveTo(-12, -5, -14, -14, -11, -22);
+      ctx.fillStyle = '#f5f5f0';
+      ctx.fill();
+      // Agal (black ring on ghutra)
+      ctx.beginPath();
+      ctx.ellipse(0, -23, 11, 6, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  // ── Camel herd definition ──────────────────────
+  var camels = [];
+
+  function initCamels() {
+    camels = [
+      // Large foreground caravan — start spread across + off right edge
+      { x: W * 0.85,       y: 0.84, speed: 60, sc: 2.2,  alpha: 0.95, rider: true,  leg: 0 },
+      { x: W * 1.3,        y: 0.84, speed: 60, sc: 2.1,  alpha: 0.88, rider: false, leg: 0.3 },
+      { x: W * 1.75,       y: 0.84, speed: 60, sc: 2.0,  alpha: 0.82, rider: true,  leg: 0.6 },
+      // Mid-distance caravan
+      { x: W * 0.5,        y: 0.76, speed: 38, sc: 1.3,  alpha: 0.60, rider: false, leg: 0.15 },
+      { x: W * 1.0,        y: 0.76, speed: 38, sc: 1.25, alpha: 0.55, rider: false, leg: 0.45 },
+      { x: W * 1.5,        y: 0.76, speed: 38, sc: 1.2,  alpha: 0.50, rider: false, leg: 0.75 },
+      // Far background camels
+      { x: W * 0.2,        y: 0.69, speed: 22, sc: 0.8,  alpha: 0.40, rider: false, leg: 0.2 },
+      { x: W * 0.7,        y: 0.69, speed: 22, sc: 0.75, alpha: 0.35, rider: false, leg: 0.55 },
+      { x: W * 1.2,        y: 0.69, speed: 22, sc: 0.7,  alpha: 0.30, rider: false, leg: 0.8 },
+    ];
+  }
+
+  resize();
+  initCamels();
+
+  var last = 0;
+  function animate(ts) {
+    var dt = Math.min((ts - last) / 1000, 0.05);
+    last = ts;
+    ctx.clearRect(0, 0, W, H);
+
+    // ── Draw stars ──
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.phase += s.speed * dt;
+      var alpha = s.baseAlpha * (0.15 + 0.85 * Math.pow(Math.max(0, Math.sin(s.phase)), 1.5));
+      var scale = 0.5 + 0.5 * Math.max(0, Math.sin(s.phase));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r * scale, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.shadowColor = s.color;
+      ctx.shadowBlur = s.r * 5 * scale;
+      ctx.fill();
+      if (s.r > 1.6 && scale > 0.7) {
+        ctx.globalAlpha = alpha * 0.6;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 0.5;
+        var len = s.r * 4 * scale;
+        ctx.beginPath();
+        ctx.moveTo(s.x - len, s.y); ctx.lineTo(s.x + len, s.y);
+        ctx.moveTo(s.x, s.y - len); ctx.lineTo(s.x, s.y + len);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // ── Draw & move camels ──
+    for (var j = 0; j < camels.length; j++) {
+      var c = camels[j];
+      c.x -= c.speed * dt;
+      c.leg += dt * 1.8; // walking cycle speed
+      // Reset when fully off left edge
+      var resetX = -200 * c.sc;
+      if (c.x < resetX) {
+        c.x = W + rand(100, 400);
+      }
+      drawCamel(c.x, H * c.y, c.sc, c.leg + (c.legOffset || 0), c.alpha, c.rider);
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
