@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -669,92 +670,91 @@
       <img src="RizzLive.png" alt="Rizz Live" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
       <span class="logo-fallback" style="display:none">R</span>
     </div>
-    <div><div class="brand">RIZZ LIVE</div><div class="tagline" data-i18n="tagline">Live Streaming Platform</div></div>
+    <div><div class="brand">RIZZ LIVE</div><div class="tagline">منصة البث المباشر</div></div>
   </div>
-  <button class="back-btn" onclick="showPage('page-home')">‹ <span data-i18n="back">Back</span></button>
+  <button class="back-btn" onclick="showPage('page-home')">› رجوع</button>
   <div class="section-head">
-    <div class="badge" data-i18n="badge_agency">🏢 Agency Guidelines</div>
-    <div class="page-title"><span data-i18n="agency_word">Agency</span> <span class="accent" data-i18n="policy_word">Policy</span></div>
+    <div class="badge">🏢 إرشادات الوكالة</div>
+    <div class="page-title">سياسة <span class="accent">الوكالة</span></div>
     <div class="title-line"></div>
   </div>
 
-  <!-- A1: Agency Commission -->
+  <!-- A1: عمولة الوكالة -->
   <div class="acc open" id="a-acc1">
     <div class="acc-header" onclick="toggle('a-acc1')">
       <div class="acc-num n-purple">1</div>
-      <div class="acc-title">Agency Commission Structure</div>
+      <div class="acc-title">هيكل عمولة الوكالة</div>
       <div class="acc-chevron">⌄</div>
     </div>
     <div class="acc-body">
       <div class="tbl-wrap">
         <table class="tbl">
-          <thead><tr><th>Level</th><th>Monthly Target (Ruby)</th><th>Commission</th></tr></thead>
+          <thead><tr><th>المستوى</th><th>الهدف الشهري (روبي)</th><th>العمولة</th></tr></thead>
           <tbody>
-            <tr><td><span class="val-pink">L1</span></td><td>&lt; 5M</td><td><span class="val-green">10%</span></td></tr>
-            <tr><td><span class="val-pink">L2</span></td><td>5M – 20M</td><td><span class="val-green">12%</span></td></tr>
-            <tr><td><span class="val-pink">L3</span></td><td>20M – 50M</td><td><span class="val-green">14%</span></td></tr>
-            <tr><td><span class="val-pink">L4</span></td><td>50M – 100M</td><td><span class="val-green">17%</span></td></tr>
-            <tr><td><span class="val-pink">L5</span></td><td>≥ 100M</td><td><span class="val-green">20%</span></td></tr>
+            <tr><td><span class="val-pink">م1</span></td><td>أقل من 5M</td><td><span class="val-green">10%</span></td></tr>
+            <tr><td><span class="val-pink">م2</span></td><td>5M – 20M</td><td><span class="val-green">12%</span></td></tr>
+            <tr><td><span class="val-pink">م3</span></td><td>20M – 50M</td><td><span class="val-green">14%</span></td></tr>
+            <tr><td><span class="val-pink">م4</span></td><td>50M – 100M</td><td><span class="val-green">17%</span></td></tr>
+            <tr><td><span class="val-pink">م5</span></td><td>100M فأكثر</td><td><span class="val-green">20%</span></td></tr>
           </tbody>
         </table>
       </div>
       <div class="amber-box" style="margin-top:12px;">
-        <div class="amber-label">💡 How it Works</div>
-        <p><strong>10% commission</strong> credited instantly to agents. The remaining gap commission — based on the agency's final monthly target — is settled in the <strong>first week of the following month</strong>.</p>
+        <div class="amber-label">💡 كيف يعمل النظام</div>
+        <p>يُضاف <strong>10% عمولة</strong> فوراً للوكلاء. أما الفرق المتبقي — بناءً على الهدف الشهري النهائي للوكالة — فيُسوَّى في <strong>الأسبوع الأول من الشهر التالي</strong>.</p>
       </div>
       <div class="example-box">
-        <div class="example-label">🔥 Example</div>
-        <p>If monthly income is <span class="hl-gold">25M</span>, final commission = <span class="hl-gold">25M × 14%</span>. Agency receives 10% daily and the <strong>remaining 4% (25M × 4%)</strong> is paid on the 1st of next month.</p>
+        <div class="example-label">🔥 مثال</div>
+        <p>إذا كان الدخل الشهري <span class="hl-gold">25M</span>، فالعمولة النهائية = <span class="hl-gold">25M × 14%</span>. تحصل الوكالة على 10% يومياً والـ <strong>4% المتبقية (25M × 4%)</strong> تُدفع في الأول من الشهر التالي.</p>
       </div>
       <div class="divider"></div>
-      <div class="sub-head">Commission Tiers (Hierarchical)</div>
+      <div class="sub-head">مستويات العمولة (التراتبية)</div>
       <ul class="blist">
-        <li><span class="dot dot-purple"></span><span>Commission rate upgrades <strong>immediately</strong> when revenue crosses each threshold during the month</span></li>
-        <li><span class="dot dot-green"></span><span>Example: Revenue below 4,999,999 → <strong>10%</strong>. Once it exceeds 5M → rate upgrades to <strong>12%</strong></span></li>
+        <li><span class="dot dot-purple"></span><span>يرتفع معدل العمولة <strong>فوراً</strong> عند تجاوز الإيرادات لكل حد خلال الشهر</span></li>
+        <li><span class="dot dot-green"></span><span>مثال: الإيرادات أقل من 4,999,999 ← <strong>10%</strong>. بمجرد تجاوز 5M ← ترتفع إلى <strong>12%</strong></span></li>
       </ul>
     </div>
   </div>
 
-
-  <!-- A2: Agency Change Rules -->
+  <!-- A2: قواعد تغيير الوكالة -->
   <div class="acc" id="a-acc3">
     <div class="acc-header" onclick="toggle('a-acc3')">
       <div class="acc-num n-emerald">2</div>
-      <div class="acc-title">Agency Change Rules</div>
+      <div class="acc-title">قواعد تغيير الوكالة</div>
       <div class="acc-chevron">⌄</div>
     </div>
     <div class="acc-body">
-      <p style="font-size:13px;color:#374151;margin-bottom:8px;">A host can change agency if:</p>
+      <p style="font-size:13px;color:#d1c4e9;margin-bottom:8px;">يحق للمضيف تغيير الوكالة في الحالات التالية:</p>
       <ul class="blist">
-        <li><span class="dot dot-purple"></span><span>No activity for <strong>120 days</strong></span></li>
-        <li><span class="dot dot-purple"></span><span>Cannot contact agency for <strong>2 weeks</strong></span></li>
-        <li><span class="dot dot-purple"></span><span>Both Agency &amp; Host sides agree</span></li>
+        <li><span class="dot dot-purple"></span><span>عدم النشاط لمدة <strong>120 يوماً</strong></span></li>
+        <li><span class="dot dot-purple"></span><span>عدم القدرة على التواصل مع الوكالة لمدة <strong>أسبوعين</strong></span></li>
+        <li><span class="dot dot-purple"></span><span>موافقة كلا الطرفين — الوكالة والمضيف</span></li>
       </ul>
       <div class="strict-box">
-        <div class="strict-label">⚠ Important</div>
-        <p>Any cheating or misuse → <span class="hl-red">Warning / Suspension / Ban</span></p>
+        <div class="strict-label">⚠ تنبيه مهم</div>
+        <p>أي غش أو إساءة استخدام ← <span class="hl-red">تحذير / إيقاف / حظر</span></p>
       </div>
     </div>
   </div>
 
-  <!-- A3: Platform Rights -->
+  <!-- A3: حقوق المنصة -->
   <div class="acc" id="a-acc4">
     <div class="acc-header" onclick="toggle('a-acc4')">
       <div class="acc-num n-amber">3</div>
-      <div class="acc-title">Platform Rights & Rules</div>
+      <div class="acc-title">حقوق المنصة وقواعدها</div>
       <div class="acc-chevron">⌄</div>
     </div>
     <div class="acc-body">
       <ul class="blist">
-        <li><span class="dot dot-red"></span><span>Platform reserves the right to <strong>adjust incorrect earnings</strong> found during audits</span></li>
-        <li><span class="dot dot-red"></span><span>Platform may <strong>delete fraudulent data</strong> and cancel agency rewards or salary</span></li>
-        <li><span class="dot dot-red"></span><span>Agencies must not exploit system loopholes or platform malfunctions for improper profit</span></li>
-        <li><span class="dot dot-gold"></span><span>Any fraudulent or suspicious data may be nullified <strong>without prior notice</strong></span></li>
+        <li><span class="dot dot-red"></span><span>تحتفظ المنصة بالحق في <strong>تصحيح الأرباح الخاطئة</strong> التي تُكتشف أثناء عمليات التدقيق</span></li>
+        <li><span class="dot dot-red"></span><span>يحق للمنصة <strong>حذف البيانات الاحتيالية</strong> وإلغاء مكافآت الوكالة أو راتبها</span></li>
+        <li><span class="dot dot-red"></span><span>يُحظر على الوكالات استغلال الثغرات في النظام أو الأعطال لتحقيق أرباح غير مشروعة</span></li>
+        <li><span class="dot dot-gold"></span><span>يجوز إلغاء أي بيانات مشبوهة أو احتيالية <strong>دون إشعار مسبق</strong></span></li>
       </ul>
     </div>
   </div>
 
-  <div class="footer">© 2026 &nbsp;<span class="rl">Rizz Live</span> &nbsp;·&nbsp; All Rights Reserved</div>
+  <div class="footer">© 2026 &nbsp;<span class="rl">Rizz Live</span> &nbsp;·&nbsp; جميع الحقوق محفوظة</div>
 </div>
 
 
